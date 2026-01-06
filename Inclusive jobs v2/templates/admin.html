@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">Admin Dashboard</h2>
+
+<!-- STAT CARDS -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h5>Total Users</h5>
+                <h2 class="text-primary">{{ total_users }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h5>Total Jobs</h5>
+                <h2 class="text-success">{{ total_jobs }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h5>Applications</h5>
+                <h2 class="text-warning">{{ total_applications }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- USERS -->
+<h4 class="mt-4">Users</h4>
+<table class="table table-bordered table-striped">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Role</th>
+    </tr>
+    {% for u in users %}
+    <tr>
+        <td>{{ u[1] }}</td>
+        <td>{{ u[2] }}</td>
+        <td>{{ u[3] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<!-- JOBS -->
+<h4 class="mt-4">Jobs</h4>
+<table class="table table-bordered">
+    <tr>
+        <th>Job Title</th>
+        <th>Employer</th>
+    </tr>
+    {% for j in jobs %}
+    <tr>
+        <td>{{ j[1] }}</td>
+        <td>{{ j[2] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<!-- APPLICATIONS -->
+<h4 class="mt-4">Applications</h4>
+<table class="table table-bordered">
+    <tr>
+        <th>Applicant</th>
+        <th>Job</th>
+        <th>Status</th>
+    </tr>
+    {% for a in applications %}
+    <tr>
+        <td>{{ a[0] }}</td>
+        <td>{{ a[1] }}</td>
+        <td>
+            <span class="badge 
+                {% if a[2]=='Approved' %} bg-success
+                {% elif a[2]=='Rejected' %} bg-danger
+                {% else %} bg-warning {% endif %}
+            ">
+                {{ a[2] }}
+            </span>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

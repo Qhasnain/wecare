@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">Job Applications</h2>
+
+{% if applications %}
+<table class="table table-bordered table-striped">
+    <tr>
+        <th>Applicant</th>
+        <th>Job</th>
+        <th>Certificate</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for app in applications %}
+    <tr>
+        <td>{{ app[0] }}</td>
+        <td>{{ app[1] }}</td>
+        <td>
+            <a href="/uploads/{{ app[2] }}" target="_blank">View</a>
+        </td>
+        <td>
+            <span class="badge bg-warning">{{ app[3] }}</span>
+        </td>
+        <td>
+            <a href="/update-status/{{ app[4] }}/Approved"
+   onclick="return confirm('Approve this application?')"
+   class="btn btn-success btn-sm">
+   Approve
+</a>
+
+<a href="/update-status/{{ app[4] }}/Rejected"
+   onclick="return confirm('Reject this application?')"
+   class="btn btn-danger btn-sm">
+   Reject
+</a>
+
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No applications yet.</p>
+{% endif %}
+
+{% endblock %}

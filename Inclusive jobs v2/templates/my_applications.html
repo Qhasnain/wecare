@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">My Applications</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Job</th>
+        <th>Location</th>
+        <th>Status</th>
+        <th>Certificate</th>
+    </tr>
+
+    {% for app in applications %}
+    <tr>
+        <td>{{ app[0] }}</td>
+        <td>{{ app[1] }}</td>
+        <td>
+            <span class="badge 
+            {% if app[2]=='Approved' %}bg-success
+            {% elif app[2]=='Rejected' %}bg-danger
+            {% else %}bg-warning{% endif %}">
+            {{ app[2] }}
+            </span>
+        </td>
+        <td>
+            <a href="/uploads/{{ app[3] }}" target="_blank">View</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

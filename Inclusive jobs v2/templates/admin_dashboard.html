@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .card h2 {
+            margin: 10px 0;
+            color: #007bff;
+        }
+        .nav {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .nav a {
+            margin: 0 10px;
+            text-decoration: none;
+            color: #007bff;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Admin Dashboard</h1>
+
+<div class="grid">
+    <div class="card">
+        <h3>Total Users</h3>
+        <h2>{{ total_users }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Employers</h3>
+        <h2>{{ total_employers }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Job Seekers</h3>
+        <h2>{{ total_jobseekers }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Total Jobs</h3>
+        <h2>{{ total_jobs }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Total Applications</h3>
+        <h2>{{ total_applications }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Pending</h3>
+        <h2>{{ pending }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Approved</h3>
+        <h2>{{ approved }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Rejected</h3>
+        <h2>{{ rejected }}</h2>
+    </div>
+</div>
+
+<div class="nav">
+    <a href="/admin">Dashboard</a>
+    <a href="/applications">Applications</a>
+    <a href="/logout">Logout</a>
+</div>
+
+</body>
+</html>

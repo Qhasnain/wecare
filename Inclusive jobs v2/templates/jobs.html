@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">Available Jobs</h2>
+
+<div class="row">
+{% for job in jobs %}
+    <div class="col-md-6">
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h5>{{ job[1] }}</h5>
+                <p>{{ job[2] }}</p>
+
+                <p class="mb-1"><b>Location:</b> {{ job[3] }}</p>
+                <p><b>Suitable For:</b> {{ job[4] }}</p>
+
+                {% if session.get("role") == "Job Seeker" %}
+                <form method="POST" action="/apply" enctype="multipart/form-data">
+                    <input type="hidden" name="job_id" value="{{ job[0] }}">
+                    <input type="file" name="certificate" class="form-control mb-2" required>
+                    <button class="btn btn-primary">Apply</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endfor %}
+</div>
+
+{% endblock %}

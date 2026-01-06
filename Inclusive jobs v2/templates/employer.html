@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    .dashboard-title {
+        font-weight: 700;
+        color: #2c3e50;
+    }
+
+    .dashboard-card {
+        border-radius: 12px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    .dashboard-icon {
+        font-size: 40px;
+        margin-bottom: 10px;
+    }
+
+    .btn-dashboard {
+        width: 100%;
+        font-weight: 600;
+    }
+</style>
+
+<div class="container mt-4">
+
+    <!-- HEADER -->
+    <div class="mb-4">
+        <h2 class="dashboard-title">Employer Dashboard</h2>
+        <p class="text-muted">
+            Welcome, <b>{{ session.get("name") }}</b> 👋  
+            Manage your job posts and applications easily.
+        </p>
+    </div>
+
+    <!-- DASHBOARD CARDS -->
+    <div class="row g-4">
+
+        <!-- POST JOB -->
+        <div class="col-md-4">
+            <div class="card dashboard-card shadow-sm">
+                <div class="card-body text-center">
+                    <div class="dashboard-icon text-primary">📢</div>
+                    <h5 class="card-title">Post a Job</h5>
+                    <p class="text-muted">
+                        Create new job opportunities for differently-abled candidates.
+                    </p>
+                    <a href="/post-job" class="btn btn-primary btn-dashboard">
+                        Post Job
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW APPLICATIONS -->
+        <div class="col-md-4">
+            <div class="card dashboard-card shadow-sm">
+                <div class="card-body text-center">
+                    <div class="dashboard-icon text-success">📄</div>
+                    <h5 class="card-title">View Applications</h5>
+                    <p class="text-muted">
+                        Review applications, certificates, and approve or reject.
+                    </p>
+                    <a href="/applications" class="btn btn-success btn-dashboard">
+                        View Applications
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOGOUT -->
+        <div class="col-md-4">
+            <div class="card dashboard-card shadow-sm">
+                <div class="card-body text-center">
+                    <div class="dashboard-icon text-danger">🚪</div>
+                    <h5 class="card-title">Logout</h5>
+                    <p class="text-muted">
+                        Securely log out from your employer account.
+                    </p>
+                    <a href="/logout" class="btn btn-danger btn-dashboard">
+                        Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
